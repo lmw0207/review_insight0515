@@ -1,0 +1,84 @@
+:root {
+  --color-starbucks-green: #006241;
+  --color-green-accent: #00754A;
+  --color-warm-bg: #f2f0eb;
+  --color-white: #ffffff;
+  --color-text-main: rgba(0, 0, 0, 0.87);
+  --color-text-sub: rgba(0, 0, 0, 0.58);
+  --radius-card: 12px;
+  --radius-button: 50px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: sans-serif; background-color: var(--color-warm-bg); color: var(--color-text-main); }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+header { background: var(--color-white); height: 80px; display: flex; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+.header-content { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.logo { font-size: 20px; font-weight: 800; color: var(--color-starbucks-green); text-decoration: none; letter-spacing: -0.5px; }
+.main-nav ul { display: flex; list-style: none; gap: 24px; }
+.main-nav a { text-decoration: none; color: var(--color-text-main); font-size: 15px; font-weight: 600; transition: color 0.2s; }
+.main-nav a:hover { color: var(--color-starbucks-green); }
+
+.info-modal { max-width: 560px; text-align: left; }
+.info-content { line-height: 1.6; color: var(--color-text-sub); font-size: 16px; }
+.info-content h3 { color: var(--color-starbucks-green); margin-bottom: 12px; font-size: 18px; }
+.info-content p { margin-bottom: 16px; }
+.info-content ul { margin-left: 20px; margin-bottom: 16px; }
+.info-content li { margin-bottom: 8px; }
+.hero { padding: 80px 0; text-align: center; }
+.hero h1 { font-size: 32px; color: var(--color-starbucks-green); margin-bottom: 16px; }
+.hero p { font-size: 18px; color: var(--color-text-sub); margin-bottom: 40px; }
+.input-card { background: var(--color-white); border-radius: var(--radius-card); padding: 32px; max-width: 720px; margin: 0 auto; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+textarea { width: 100%; min-height: 180px; padding: 20px; border: 2px solid #edebe9; border-radius: 12px; font-size: 16px; margin-bottom: 12px; outline: none; transition: all 0.3s ease; resize: none; }
+textarea:focus { border-color: var(--color-starbucks-green); box-shadow: 0 0 0 4px rgba(0, 98, 65, 0.1); background-color: #fafaf9; }
+.char-count { text-align: right; font-size: 13px; color: var(--color-text-sub); margin-bottom: 24px; }
+/* 감성 분석 기준 안내 (독립된 카드 레이아웃) */
+.sentiment-guide { 
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  margin-bottom: 32px;
+}
+.guide-card { 
+  background: #ffffff; border-radius: 10px; padding: 16px 12px;
+  border: 1px solid #eee; border-top: 4px solid #ddd;
+  text-align: center; transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.guide-card:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+
+.guide-card.positive { border-top-color: #28a745; }
+.guide-card.neutral { border-top-color: #6c757d; }
+.guide-card.negative { border-top-color: #dc3545; }
+
+.guide-header { display: flex; flex-direction: column; align-items: center; margin-bottom: 8px; }
+.guide-icon { font-size: 24px; margin-bottom: 4px; }
+.guide-header strong { font-size: 15px; color: var(--color-text-main); }
+.guide-card p { font-size: 12px; line-height: 1.4; color: var(--color-text-sub); word-break: keep-all; }
+
+@media (max-width: 600px) {
+  .sentiment-guide { grid-template-columns: 1fr; }
+}
+.button-primary { 
+  width: 100%; 
+  background: var(--color-green-accent); color: var(--color-white); 
+  border: none; border-radius: var(--radius-button); 
+  padding: 18px 40px; font-size: 20px; font-weight: 700; 
+  cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px rgba(0, 98, 65, 0.15);
+  margin-top: 8px;
+}
+/* 호버 시: 살짝 들어올려지는 느낌 */
+.button-primary:hover { 
+  background: var(--color-starbucks-green); 
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0, 98, 65, 0.25);
+}
+/* 클릭 시: 실제로 꾹 눌리는 느낌 */
+.button-primary:active { 
+  transform: translateY(2px);
+  box-shadow: 0 2px 4px rgba(0, 98, 65, 0.1);
+}
+.button-primary:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); display: none; align-items: center; justify-content: center; z-index: 1000; }
+.modal { background: var(--color-white); border-radius: var(--radius-card); width: 100%; max-width: 480px; padding: 40px; }
+.result-label { font-size: 48px; font-weight: 800; margin-bottom: 8px; }
+.divider { height: 1px; background: #edebe9; margin: 24px 0; }
+.error-message { color: #c82014; font-size: 14px; margin-top: 12px; display: none; }
